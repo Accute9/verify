@@ -32,7 +32,7 @@ async def call_llm(system: str, user: str, retries: int = 3) -> str:
                     "Authorization": f"Bearer {OPENROUTER_API_KEY}",
                 },
                 json={
-                    "model": "google/gemini-2.5-flash",
+                    "model": "google/gemini-3.5-flash",
                     "max_tokens": 2500,
                     "response_format": {"type": "json_object"},
                     "messages": [
