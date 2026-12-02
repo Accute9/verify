@@ -132,6 +132,9 @@ async def websocket_endpoint(websocket: WebSocket):
     except Exception as e:
         print(f"Unexpected error: {type(e).__name__}: {e}")
         traceback.print_exc()
+        await send_message_threadsafe(json.dumps({"error": f"{type(e).__name__}: {e}"}))
+        if websocket.client_state == WebSocketState.CONNECTED:
+            await websocket.close(code=1011)
     finally:
         keep_alive_task.cancel()
         for task in transcription_tasks:
