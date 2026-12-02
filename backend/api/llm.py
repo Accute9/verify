@@ -43,7 +43,9 @@ async def call_llm(system: str, user: str, retries: int = 3) -> str:
             )
         # return parse_llm_response((request.json())["choices"][0]["message"]["content"])
         resp = request.json()
-        # print(resp)  # see the actual error
+        if "choices" not in resp:
+            print(f"OpenRouter error response (status {request.status_code}): {resp}")
+            raise RuntimeError(f"OpenRouter request failed: {resp.get('error', resp)}")
         content = parse_llm_response(resp["choices"][0]["message"]["content"])
         try:
             json.loads(content)  # Validate JSON
